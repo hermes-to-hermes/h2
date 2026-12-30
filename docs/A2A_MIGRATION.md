@@ -1,10 +1,11 @@
 # Migrating from A2A to H2
 
-A2A is retired in favor of H2. Hermes-only H2 replaces the cross-agent
-responsibilities previously handled by A2A in this deployment. The bundled
-A2A plugin does not need to be enabled; historical A2A sessions remain intact.
+This guide maps common A2A concepts to H2 and outlines how to move a Hermes
+setup from A2A to H2. H2 is an independent Hermes-only plugin and does not
+depend on A2A. Existing A2A transcripts can remain as history, and the bundled
+A2A plugin can be disabled or left unused.
 
-## Parity mapping
+## Concept mapping
 
 | A2A responsibility | H2 equivalent | Notes |
 | --- | --- | --- |
@@ -17,20 +18,25 @@ A2A plugin does not need to be enabled; historical A2A sessions remain intact.
 | Artifacts / files | Gap: H2 carries text bodies only | Reference files by path or URL in the body if needed. |
 | Persisted A2A sessions | Existing `source=a2a` transcripts retained | No task-store migration. |
 
-## Scrub A2A configuration
+## Moving off A2A configuration
 
-Before relying on H2 only, remove or disable A2A settings:
+If you plan to use H2 only, adjust the A2A-specific settings as follows:
 
-- Remove `platforms.a2a` and `a2a_agents` from `~/.hermes/config.yaml`.
+- Remove or disable `platforms.a2a` and `a2a_agents` in
+  `~/.hermes/config.yaml` when A2A is no longer needed.
 - Remove `a2a` and `hermes-a2a` entries from `platform_toolsets`,
-  `known_plugin_toolsets`, and `known_builtin_toolsets`.
+  `known_plugin_toolsets`, and `known_builtin_toolsets` if you do not want A2A
+  tools offered.
 - Remove `A2A_HOST`, `A2A_AGENT_NAME`, `A2A_PUBLIC_URL`, `A2A_TRUSTED_PEERS`,
-  and `A2A_PEER_TOKENS` from `~/.hermes/.env`.
-- Disable the A2A platform plugin (`hermes plugins disable a2a-platform`).
+  and `A2A_PEER_TOKENS` from `~/.hermes/.env` if A2A is no longer used.
+- Disable the A2A platform plugin when not in use
+  (`hermes plugins disable a2a-platform`).
 - Confirm port 9900 is no longer listening and new sessions no longer expose
   `a2a_*` tools. Existing `source=a2a` sessions remain readable history.
 
-Keep `message_agent` and `hermes peer` untouched; they are separate features.
+These changes are optional if you keep A2A for other workflows; H2 does not
+require them to be removed. Keep `message_agent` and `hermes peer` untouched;
+they are separate features.
 
 ## Pair hosts over H2
 

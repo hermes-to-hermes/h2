@@ -69,8 +69,9 @@ plugin API, stdlib, or `cryptography`.
 - **Durability and idempotency.** Message IDs, idempotency keys, notification
   claim/lease, deterministic wake identities, and outbox backoff exist so
   retries and restarts do not duplicate turns or sends.
-- **No A2A dependency.** H2 must not require A2A. Do not reintroduce A2A
-  config, tools, or transport. Historical A2A sessions remain readable.
+- **Independent of A2A.** H2 must not depend on A2A. Keep H2 functionality
+  separate from A2A config, tools, and transport. Historical A2A sessions
+  remain readable.
 - **No secrets in logs/audit.** Audit events record event names, hosts,
   fingerprints, message IDs, and outcomes—not bodies, tokens, or private keys.
 

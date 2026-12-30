@@ -10,13 +10,12 @@ backend, a gateway platform, or a task protocol.
 
 ## Why H2 exists
 
-Existing agent-to-agent options were unsatisfying. A2A brings agent cards and
-a task protocol oriented around platform integrations, and the available
-agentic communication paths tend to treat cross-agent messaging as another
-chat surface or a request/response RPC rather than as communication between
+H2 was created to make cross-agent communication feel native to Hermes
 working sessions.
 
-H2 starts from a different model:
+Existing approaches such as A2A center on agent cards and a task protocol,
+and many agent messaging patterns treat cross-agent communication as another
+chat surface or an RPC layer. H2 explores a different model:
 
 - A Hermes session is the addressable participant. Messages are delivered
   into existing sessions and run normal turns using each session's own model,
@@ -356,9 +355,9 @@ All probes must use temporary directories only; never point them at a real
 
 ## Migrating from A2A
 
-See `docs/A2A_MIGRATION.md` for the parity mapping between A2A responsibilities
-and H2, and for migration steps. A2A is retired in favor of H2 in this
-project; the bundled A2A plugin is not required and should be left disabled.
+If you are moving from A2A, see `docs/A2A_MIGRATION.md` for a mapping between
+A2A concepts and H2 and for migration steps. H2 does not depend on A2A; the
+bundled A2A plugin can remain disabled or unused.
 
 ## License
 
