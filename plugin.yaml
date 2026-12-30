@@ -1,0 +1,83 @@
+name: h2
+label: Hermes to Hermes
+version: 0.6.0
+manifest_version: 2
+api_version: 1
+description: "Hermes-to-Hermes (H2) session messaging plugin for Hermes Agent: explicit session targets, signed host pairing, cross-host transport, async completion, thin threads, and loop guards."
+author: H2 contributors
+license: MIT
+homepage: https://github.com/hermes-to-hermes/h2
+requires_hermes: ">=1.1.2"
+python_dependencies:
+  - cryptography
+tags: [messaging, multi-agent, sessions]
+config_schema:
+  host_name:
+    type: str
+    default: ""
+    description: "This host's H2 identity name (default: short hostname)."
+  listen_host:
+    type: str
+    default: "127.0.0.1"
+    description: "Bind address for the H2 peer listener (set 0.0.0.0 or LAN IP to serve peers)."
+  listen_port:
+    type: int
+    default: 9950
+    description: "TCP port for the H2 peer listener."
+  public_url:
+    type: str
+    default: ""
+    description: "URL peers use to reach this host (default http(s)://<host>:<port>)."
+  tls_cert:
+    type: str
+    default: ""
+    description: "Optional TLS certificate PEM path; with tls_key serves HTTPS."
+  tls_key:
+    type: str
+    default: ""
+    description: "Optional TLS private key PEM path."
+  tls_ca_file:
+    type: str
+    default: ""
+    description: "Optional CA bundle used to verify peer TLS certificates."
+  tls_verify:
+    type: bool
+    default: true
+    description: "Verify peer TLS certificates (signatures still protect protocols)."
+  pair_ttl_seconds:
+    type: int
+    default: 600
+    description: "Pending pairing request lifetime."
+  pair_wait_seconds:
+    type: int
+    default: 120
+    description: "How long h2_pair waits for the peer's approval."
+  max_trace_depth:
+    type: int
+    default: 8
+    description: "Loop guard: maximum reply trace depth."
+  max_thread_turns:
+    type: int
+    default: 50
+    description: "Loop guard: maximum messages in one thin thread."
+  max_recipients:
+    type: int
+    default: 16
+    description: "Maximum targets in one h2_send fan-out."
+provides_tools:
+  - h2_send
+  - h2_await
+  - h2_await_many
+  - h2_status
+  - h2_cancel
+  - h2_read
+  - h2_thread
+  - h2_list
+  - h2_open
+  - h2_pair
+  - h2_pending_pairs
+  - h2_pair_accept
+  - h2_pair_deny
+  - h2_unpair
+  - h2_peers
+  - h2_identity
