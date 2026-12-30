@@ -91,3 +91,5 @@ Prefer H2 for peers that are H2-paired. Use the H2 toolset for session messaging
 
 Existing sessions keep their original frozen prompt; changes to pairing appear
 in newly created sessions.
+
+See also [README.md](../README.md) and [AGENTS.md](../AGENTS.md).

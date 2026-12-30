@@ -12,27 +12,27 @@ features and must stay untouched.
 The plugin is implemented as an in-process Python plugin. It currently uses
 private Hermes gateway internals for session admission, wake delivery,
 session creation, cancellation, and multi-profile listing. Those accesses must
-stay isolated in `gateway_bridge.py`; all other modules should use the public
+stay isolated in [gateway_bridge.py](gateway_bridge.py); all other modules should use the public
 plugin API, stdlib, or `cryptography`.
 
 ## Repository layout
 
-- Root Python files are the Hermes plugin modules; `plugin.yaml` is the
+- Root Python files are the Hermes plugin modules; [plugin.yaml](plugin.yaml) is the
   manifest.
-- `gateway_bridge.py` — the only module allowed to import private Hermes
+- [`gateway_bridge.py`](gateway_bridge.py) — the only module allowed to import private Hermes
   internals. Keep the surface small and documented so a future public
   session-delivery API can replace it.
-- `service.py` — tool handlers, fan-out, await/status/cancel, thread log
+- [`service.py`](service.py) — tool handlers, fan-out, await/status/cancel, thread log
   orchestration, notifications, pairing tool handlers.
-- `store.py` — plugin-owned SQLite store. Do not write H2 data into Hermes
+- [`store.py`](store.py) — plugin-owned SQLite store. Do not write H2 data into Hermes
   `state.db`.
-- `remote.py` — cross-host signed message delivery, outbox, completion push,
+- [`remote.py`](remote.py) — cross-host signed message delivery, outbox, completion push,
   remote session/thread/cancel calls.
-- `http_server.py` / `http_client.py` / `crypto.py` — peer listener, signed
+- [`http_server.py`](http_server.py) / [`http_client.py`](http_client.py) / [`crypto.py`](crypto.py) — peer listener, signed
   HTTP client, Ed25519 identity and request signatures.
-- `pairing.py` — signed host pairing lifecycle and peer registry.
-- `server.py` / `cli.py` — local Unix-socket IPC and `hermes h2` CLI.
-- `tests/` — self-contained probes that run against a temporary
+- [`pairing.py`](pairing.py) — signed host pairing lifecycle and peer registry.
+- [`server.py`](server.py) / [`cli.py`](cli.py) — local Unix-socket IPC and `hermes h2` CLI.
+- [`tests/`](tests/) — self-contained probes that run against a temporary
   `HERMES_HOME` and a scripted fake loopback model. Do not commit real
   credentials, API keys, databases, sockets, logs, or local hostnames.
 
@@ -96,7 +96,7 @@ plugin API, stdlib, or `cryptography`.
 
 - Add a probe or extend an existing one for new behavior. Keep tests
   deterministic and offline.
-- `hermes plugins validate` flags private imports from `gateway_bridge.py`.
+- `hermes plugins validate` flags private imports from [gateway_bridge.py](gateway_bridge.py).
   That is expected for now; do not "fix" it by moving private imports into
   other modules.
 
@@ -105,8 +105,8 @@ plugin API, stdlib, or `cryptography`.
 - Python 3.14+, standard library plus `cryptography`. Avoid new runtime
   dependencies without a strong reason.
 - Use relative imports within the plugin.
-- Keep SQLite schema migrations additive and idempotent in `store.py`.
-- Update `plugin.yaml` schemas when adding tools or settings; update README
+- Keep SQLite schema migrations additive and idempotent in [store.py](store.py).
+- Update [plugin.yaml](plugin.yaml) schemas when adding tools or settings; update [README.md](README.md)
   for user-facing changes.
 - Keep docs professional and free of emoji and decorative punctuation.
 - Do not modify Hermes core files from this repository. If a public plugin API

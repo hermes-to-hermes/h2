@@ -66,11 +66,11 @@ chat surface or an RPC layer. H2 explores a different model:
 - The plugin must load in-process (`plugins.isolation: in_process`, the
   Hermes default) because session delivery needs live gateway objects.
 - `cryptography` (already required by the Hermes runtime; also declared in
-  `plugin.yaml`).
+  [plugin.yaml](plugin.yaml)).
 
 H2 uses some private Hermes gateway internals for session admission and
 cancellation because the public plugin API does not yet expose session-addressed
-delivery with receipts. Those imports are isolated in `gateway_bridge.py`.
+delivery with receipts. Those imports are isolated in [gateway_bridge.py](gateway_bridge.py).
 `hermes plugins validate` will flag those private imports; this is expected
 until a public session-delivery API exists. Hermes updates may require small
 adjustments to that bridge module.
@@ -284,17 +284,17 @@ Exit codes: `0` success, `1` delivery/operation error, `2` usage error.
 
 | File | Responsibility |
 | --- | --- |
-| `__init__.py` | Plugin registration: `h2` toolset, `hermes h2` CLI, prompt roster section, gateway listener startup. |
-| `gateway_bridge.py` | The only module touching private Hermes internals: live runner access, session creation, authority admission, wake delivery, cancellation, multi-profile session listing. |
-| `service.py` | Tool handlers, send/fan-out, await/status/cancel, notification worker, thread log orchestration, pairing tools. |
-| `store.py` | Plugin-owned SQLite schema and access: messages, notifications, peers, pair requests, thread log. |
-| `remote.py` | Cross-host signed message delivery, outbox retry/backoff, completion push, remote list/open/cancel/thread calls. |
-| `http_server.py` | HTTP(S) peer listener: identity, pairing, messages, status, cancel, notify, threads, sessions. |
-| `http_client.py` / `crypto.py` | Signed HTTP client, Ed25519 identity, request signing/verification. |
-| `pairing.py` | Signed pairing request/acceptance flow, peer registry, denial, unpairing. |
-| `config.py` / `schemas.py` / `cli.py` | Settings, tool schemas, CLI surface. |
-| `server.py` | Private Unix socket for local CLI-to-gateway IPC. |
-| `audit.py` | Quiet audit trail. |
+| [`__init__.py`](__init__.py) | Plugin registration: `h2` toolset, `hermes h2` CLI, prompt roster section, gateway listener startup. |
+| [`gateway_bridge.py`](gateway_bridge.py) | The only module touching private Hermes internals: live runner access, session creation, authority admission, wake delivery, cancellation, multi-profile session listing. |
+| [`service.py`](service.py) | Tool handlers, send/fan-out, await/status/cancel, notification worker, thread log orchestration, pairing tools. |
+| [`store.py`](store.py) | Plugin-owned SQLite schema and access: messages, notifications, peers, pair requests, thread log. |
+| [`remote.py`](remote.py) | Cross-host signed message delivery, outbox retry/backoff, completion push, remote list/open/cancel/thread calls. |
+| [`http_server.py`](http_server.py) | HTTP(S) peer listener: identity, pairing, messages, status, cancel, notify, threads, sessions. |
+| [`http_client.py`](http_client.py) / [`crypto.py`](crypto.py) | Signed HTTP client, Ed25519 identity, request signing/verification. |
+| [`pairing.py`](pairing.py) | Signed pairing request/acceptance flow, peer registry, denial, unpairing. |
+| [`config.py`](config.py) / [`schemas.py`](schemas.py) / [`cli.py`](cli.py) | Settings, tool schemas, CLI surface. |
+| [`server.py`](server.py) | Private Unix socket for local CLI-to-gateway IPC. |
+| [`audit.py`](audit.py) | Quiet audit trail. |
 
 Storage:
 
@@ -305,9 +305,10 @@ Storage:
 
 ## Development and tests
 
-Tests in `tests/` run against a temporary `HERMES_HOME` and a real gateway
+Tests in [`tests/`](tests/) run against a temporary `HERMES_HOME` and a real gateway
 daemon with a scripted fake loopback OpenAI-compatible model server. No real
-model API calls or tokens are used.
+model API calls or tokens are used. See [tests/README.md](tests/README.md)
+for details.
 
 Requirements for running the probes:
 
@@ -324,13 +325,13 @@ H2_HERMES_REPO=/path/to/hermes-agent H2_TEST_PYTHON=/path/to/test-venv/bin/pytho
 
 Probes:
 
-- `tests/run_m0.py` — local session injection and CLI.
-- `tests/run_m1.py` — local toolset, store, awaits, cancel, opens.
-- `tests/run_m2.py` — two-host pairing, signed transport, outbox, cancellation,
+- [`tests/run_m0.py`](tests/run_m0.py) — local session injection and CLI.
+- [`tests/run_m1.py`](tests/run_m1.py) — local toolset, store, awaits, cancel, opens.
+- [`tests/run_m2.py`](tests/run_m2.py) — two-host pairing, signed transport, outbox, cancellation,
   fan-out cross-host thread fetch (set `H2_M2_TLS=1` for HTTPS).
-- `tests/run_m3.py` — async completion wakes, consumed semantics, restart
+- [`tests/run_m3.py`](tests/run_m3.py) — async completion wakes, consumed semantics, restart
   durability, CLI no-wake.
-- `tests/run_m4.py` — fan-out, shared thread log, thread turn cap, trace depth
+- [`tests/run_m4.py`](tests/run_m4.py) — fan-out, shared thread log, thread turn cap, trace depth
   guard.
 
 All probes must use temporary directories only; never point them at a real
@@ -355,10 +356,10 @@ All probes must use temporary directories only; never point them at a real
 
 ## Migrating from A2A
 
-If you are moving from A2A, see `docs/A2A_MIGRATION.md` for a mapping between
+If you are moving from A2A, see [docs/A2A_MIGRATION.md](docs/A2A_MIGRATION.md) for a mapping between
 A2A concepts and H2 and for migration steps. H2 does not depend on A2A; the
 bundled A2A plugin can remain disabled or unused.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).
